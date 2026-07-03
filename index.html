@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FirstCall AI — Every lead answered in 60 seconds, in your voice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#1a1712;--dark-deep:#0f0d0a;--gold:#C9A961;--gold-d:#A8843C;--gold-l:#E6CE96;
+    --cream:#FAF6EE;--ink:#2B2A28;--muted:#7A746A;--line:#E8E0D2;--white:#fff;
+    --green:#5a8a4f;--radius:18px;--shadow:0 18px 50px -22px rgba(26,23,18,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.16}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:var(--gold-d)}
+
+  .hero{background:radial-gradient(ellipse at 65% 0%,#312a1c 0%,var(--dark) 60%,var(--dark-deep) 100%);color:#f2ead8;padding:76px 0 84px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,97,.22),transparent 66%)}
+  .hero .wrap{position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.04em;color:#c9bda3;font-size:.92rem;margin-bottom:30px}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,3.9rem);font-weight:700;color:#fff;max-width:15ch}
+  .hero h1 em{font-style:italic;color:var(--gold-l)}
+  .hero .lede{margin-top:22px;font-size:1.2rem;max-width:56ch;color:#d8cdb5}
+  .cta-btn{display:inline-block;margin-top:32px;background:var(--gold);color:var(--dark-deep);font-weight:700;text-decoration:none;padding:15px 34px;border-radius:40px;font-size:1rem;box-shadow:0 14px 30px -12px rgba(201,169,97,.6);transition:transform .2s}
+  .cta-btn:hover{transform:translateY(-2px)}
+  .hero .sub{margin-top:14px;font-size:.86rem;color:#9c9078}
+
+  section{padding:66px 0}
+  .section-head{max-width:62ch;margin-bottom:38px}
+  .section-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;color:var(--dark);margin-top:10px}
+  .section-head p{margin-top:14px;color:var(--muted);font-size:1.06rem}
+  .alt{background:var(--white)}
+
+  .stat{background:linear-gradient(135deg,var(--gold-d) 0%,#7c5f28 100%);color:#fff;border-radius:24px;padding:42px 46px;box-shadow:var(--shadow);text-align:center}
+  .stat .big{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2.2rem,6vw,3.4rem);color:#fff}
+  .stat p{margin-top:10px;font-size:1.1rem;color:#f6ecd8;max-width:60ch;margin-left:auto;margin-right:auto}
+
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+  .step{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px 18px;position:relative}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--dark);color:var(--gold-l);font-family:'Playfair Display',serif;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .step h4{font-size:1rem;color:var(--dark);margin-bottom:5px}
+  .step p{font-size:.86rem;color:var(--muted)}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .feat{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+  .feat h3{color:var(--dark);font-size:1.12rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .feat h3 .mk{color:var(--gold-d);font-size:1.2rem}
+  .feat p{color:var(--muted);font-size:.96rem}
+
+  .price{background:var(--dark);color:#f2ead8;border-radius:24px;padding:44px 46px;text-align:center;box-shadow:var(--shadow)}
+  .price .amt{font-family:'Playfair Display',serif;font-weight:700;font-size:3rem;color:#fff}
+  .price .amt span{font-size:1rem;color:var(--gold-l);font-weight:500}
+  .price .list{list-style:none;margin:22px auto 0;max-width:44ch;text-align:left;display:flex;flex-direction:column;gap:10px}
+  .price .list li{padding-left:28px;position:relative;color:#d8cdb5;font-size:.98rem}
+  .price .list li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .price .promise{margin-top:22px;font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-l);font-size:1.1rem}
+
+  .cta{text-align:center;padding:70px 0 82px}
+  .cta h2{font-size:clamp(1.9rem,4vw,2.6rem);color:var(--dark);max-width:20ch;margin:0 auto}
+  .cta p{margin:14px auto 26px;color:var(--muted);max-width:54ch;font-size:1.06rem}
+
+  footer{background:var(--dark-deep);color:#9c917d;text-align:center;padding:30px 0;font-size:.84rem}
+  footer .b{color:#fff;font-weight:600}
+  footer .g{color:var(--gold)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.stat,.price{border-radius:18px}}
+  @media(max-width:520px){.wrap{padding:0 20px}section{padding:48px 0}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> FirstCall AI &nbsp;·&nbsp; by Signature Agent OS</div>
+    <div class="eyebrow">For independent life &amp; final-expense agents</div>
+    <h1>Every lead answered in <em>60 seconds</em> — in your voice.</h1>
+    <p class="lede">Your new leads get an instant call and text from your AI assistant — qualified and booked — so a lead never dies on the vine again. You just show up to the appointment.</p>
+    <a class="cta-btn" href="#pilot">Start a free 2-week pilot →</a>
+    <div class="sub">No setup headaches. No 7-day trap. One-tap cancel, always.</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <div class="stat">
+      <div class="big">Speed is everything.</div>
+      <p>Leads contacted in the first minute convert dramatically better than leads called an hour later — but most agents respond in <em>hours</em>. FirstCall makes you the agent who answers first, every single time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Lead in. Appointment out. You never lift a finger.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h4>Lead arrives</h4><p>From your Facebook ads, web form, or lead list.</p></div>
+      <div class="step reveal"><div class="n">2</div><h4>Instant call + text</h4><p>In under 60 seconds — in your branded voice.</p></div>
+      <div class="step reveal"><div class="n">3</div><h4>AI qualifies</h4><p>Coverage type, age, health, best time — warmly.</p></div>
+      <div class="step reveal"><div class="n">4</div><h4>Connects to you</h4><p>Warm-transfers live, or books your calendar.</p></div>
+      <div class="step reveal"><div class="n">5</div><h4>You close</h4><p>You show up to a warm, booked appointment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why agents love it</span>
+      <h2>Built for how you actually sell.</h2>
+    </div>
+    <div class="grid2">
+      <div class="feat reveal"><h3><span class="mk">🎙️</span> It's <em>your</em> voice</h3><p>Leads hear a warm, on-brand voice that sounds like you — not a robocall. Personal from the first second.</p></div>
+      <div class="feat reveal"><h3><span class="mk">🤝</span> It qualifies — you close</h3><p>The AI never quotes, sells, or makes promises. It qualifies and connects. The relationship stays yours.</p></div>
+      <div class="feat reveal"><h3><span class="mk">📅</span> Warm transfer or booked</h3><p>Available? It transfers the lead live. Busy? It books your calendar — with the notes already captured.</p></div>
+      <div class="feat reveal"><h3><span class="mk">🛡️</span> Compliance-first</h3><p>Discloses it's an AI, honors opt-in &amp; STOP, respects calling hours. No quoting, no guarantees — ever.</p></div>
+      <div class="feat reveal"><h3><span class="mk">🔁</span> Never gives up</h3><p>No answer? It follows a smart retry cadence by call and text until it reaches your lead.</p></div>
+      <div class="feat reveal"><h3><span class="mk">🔌</span> Plugs into your stack</h3><p>Works with the CRM and lead sources you already use. We set it up — you just take the calls.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pilot">
+  <div class="wrap reveal">
+    <div class="price">
+      <div class="eyebrow" style="color:var(--gold-l)">Simple, honest pricing</div>
+      <div class="amt" style="margin-top:10px">$297<span>/month per agent</span></div>
+      <ul class="list">
+        <li>Unlimited instant call + text on every new lead</li>
+        <li>Your branded AI voice + qualification flow</li>
+        <li>Warm transfer + calendar booking</li>
+        <li>Smart retry cadence + full call logging</li>
+        <li>Done-for-you setup — live in days</li>
+      </ul>
+      <div class="promise">One saved policy pays for months. And we'll never dark-pattern you.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <span class="eyebrow">Try it free</span>
+    <h2>Be the agent who answers first.</h2>
+    <p>Start a free 2-week pilot on your own leads. See the appointments book themselves — then decide.</p>
+    <a class="cta-btn" href="mailto:Ken@klsignaturephotography.com?subject=FirstCall%20AI%20Pilot">Start my free pilot →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="b">FirstCall AI</span> <span class="g">●</span> by Signature Agent OS</div>
+    <div style="margin-top:8px">AI qualifies &amp; connects — you close. TCPA-compliant · opt-in only · no quoting or guarantees.</div>
+  </div>
+</footer>
+
+<script>
+  (function(){var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.14});
+  els.forEach(function(e){io.observe(e)});})();
+</script>
+</body>
+</html>
